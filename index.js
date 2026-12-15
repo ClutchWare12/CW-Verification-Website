@@ -410,12 +410,17 @@ const verifyCommand = new SlashCommandBuilder()
   .setDescription("Post the ClutchWare verification embed in this channel.")
   .setDefaultMemberPermissions(PermissionFlagsBits.Administrator);
 
+const verificationStatusCommand = new SlashCommandBuilder()
+  .setName("verification-status")
+  .setDescription("Check verification website and role configuration.")
+  .setDefaultMemberPermissions(PermissionFlagsBits.Administrator);
+
 async function startBot() {
   const rest = new REST({ version: "10" }).setToken(BOT_TOKEN);
 
   await rest.put(
     Routes.applicationGuildCommands(DISCORD_CLIENT_ID, GUILD_ID),
-    { body: [verifyCommand.toJSON()] }
+    { body: [verifyCommand.toJSON(), verificationStatusCommand.toJSON()] }
   );
 
   await bot.login(BOT_TOKEN);
@@ -426,7 +431,27 @@ bot.once("ready", () => {
 });
 
 bot.on("interactionCreate", async interaction => {
-  if (!interaction.isChatInputCommand() || interaction.commandName !== "post-verify") return;
+  if (!interaction.isChatInputCommand()) return;
+
+  if (interaction.commandName === "verification-status") {
+    if (!interaction.memberPermissions?.has(PermissionFlagsBits.Administrator)) {
+      return interaction.reply({ content: "Administrator permission required.", flags: MessageFlags.Ephemeral });
+    }
+    const guild = await bot.guilds.fetch(GUILD_ID).catch(() => null);
+    const roles = guild ? await guild.roles.fetch().catch(() => null) : null;
+    const verifiedRole = roles?.get(VERIFIED_ROLE_ID);
+    const embed = new EmbedBuilder().setColor(0x8B5CF6).setTitle("💜 CLUTCHWARE VERIFICATION STATUS")
+      .addFields(
+        { name: "Discord bot", value: bot.isReady() ? "Online" : "Connecting", inline: true },
+        { name: "Website", value: baseUrl, inline: true },
+        { name: "Guild", value: guild ? "Connected" : "Unavailable", inline: true },
+        { name: "Verified role", value: verifiedRole ? verifiedRole.name : "Configured role not found", inline: true },
+        { name: "OAuth configuration", value: DISCORD_CLIENT_ID && DISCORD_CLIENT_SECRET && SESSION_SECRET ? "Environment values present" : "Missing values", inline: true }
+      ).setTimestamp();
+    return interaction.reply({ embeds: [embed], flags: MessageFlags.Ephemeral });
+  }
+
+  if (interaction.commandName !== "post-verify") return;
 
   if (!interaction.memberPermissions?.has(PermissionFlagsBits.Administrator)) {
     return interaction.reply({
