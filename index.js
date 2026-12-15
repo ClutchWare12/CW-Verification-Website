@@ -416,12 +416,23 @@ const verificationStatusCommand = new SlashCommandBuilder()
   .setDescription("Check verification website and role configuration.")
   .setDefaultMemberPermissions(PermissionFlagsBits.Administrator);
 
+const verificationCheckCommand = new SlashCommandBuilder()
+  .setName("verification-check")
+  .setDescription("Check whether a member has both CW verification roles.")
+  .addUserOption(option => option.setName("user").setDescription("Member to inspect").setRequired(true))
+  .setDefaultMemberPermissions(PermissionFlagsBits.ManageGuild);
+
+const verificationPermissionsCommand = new SlashCommandBuilder()
+  .setName("verification-permissions")
+  .setDescription("Check whether the bot can assign both verification roles.")
+  .setDefaultMemberPermissions(PermissionFlagsBits.Administrator);
+
 async function startBot() {
   const rest = new REST({ version: "10" }).setToken(BOT_TOKEN);
 
   await rest.put(
     Routes.applicationGuildCommands(DISCORD_CLIENT_ID, GUILD_ID),
-    { body: [verifyCommand.toJSON(), verificationStatusCommand.toJSON()] }
+    { body: [verifyCommand.toJSON(), verificationStatusCommand.toJSON(), verificationCheckCommand.toJSON(), verificationPermissionsCommand.toJSON()] }
   );
 
   await bot.login(BOT_TOKEN);
@@ -433,6 +444,37 @@ bot.once("ready", () => {
 
 bot.on("interactionCreate", async interaction => {
   if (!interaction.isChatInputCommand()) return;
+
+  if (interaction.commandName === "verification-check") {
+    if (!interaction.memberPermissions?.has(PermissionFlagsBits.ManageGuild)) return interaction.reply({content:"Manage Server permission is required.",flags:MessageFlags.Ephemeral});
+    const user=interaction.options.getUser("user",true);
+    const guild=await bot.guilds.fetch(GUILD_ID).catch(()=>null);
+    if (!guild || interaction.guildId!==GUILD_ID) return interaction.reply({content:"This command must be used in the configured ClutchWare server.",flags:MessageFlags.Ephemeral});
+    const member=await guild.members.fetch(user.id).catch(()=>null);
+    if (!member) return interaction.reply({content:"That user is not a member of the configured server.",flags:MessageFlags.Ephemeral});
+    const verified=member.roles.cache.has(VERIFIED_ROLE_ID);
+    const cwMember=member.roles.cache.has(CW_MEMBER_ROLE_ID || "1578183915817009236");
+    const embed=new EmbedBuilder().setColor(verified&&cwMember?0x22C55E:0x8B5CF6).setTitle("💜 MEMBER VERIFICATION CHECK")
+      .addFields({name:"Member",value:user.tag,inline:true},{name:"CW Verified",value:verified?"Assigned":"Missing",inline:true},{name:"CW Member",value:cwMember?"Assigned":"Missing",inline:true})
+      .setFooter({text:"ClutchWare verification role audit"}).setTimestamp();
+    return interaction.reply({embeds:[embed],flags:MessageFlags.Ephemeral});
+  }
+  if (interaction.commandName === "verification-permissions") {
+    if (!interaction.memberPermissions?.has(PermissionFlagsBits.Administrator)) return interaction.reply({content:"Administrator permission is required.",flags:MessageFlags.Ephemeral});
+    const guild=await bot.guilds.fetch(GUILD_ID).catch(()=>null);
+    const botMember=guild?await guild.members.fetchMe().catch(()=>null):null;
+    const roles=guild?await guild.roles.fetch().catch(()=>null):null;
+    const verifiedRole=roles?.get(VERIFIED_ROLE_ID);
+    const memberRole=roles?.get(CW_MEMBER_ROLE_ID || "1578183915817009236");
+    const canManage=Boolean(botMember?.permissions.has(PermissionFlagsBits.ManageRoles));
+    const above=(role)=>Boolean(botMember?.roles.highest && role && botMember.roles.highest.position>role.position);
+    const rows=[
+      {name:"Manage Roles permission",value:canManage?"Available":"Missing",inline:true},
+      {name:"CW Verified role",value:verifiedRole?(above(verifiedRole)?"Bot role is above it":"Move bot role above it"):"Role not found",inline:true},
+      {name:"CW Member role",value:memberRole?(above(memberRole)?"Bot role is above it":"Move bot role above it"):"Role not found",inline:true}
+    ];
+    return interaction.reply({embeds:[new EmbedBuilder().setColor(0x8B5CF6).setTitle("🔐 VERIFICATION PERMISSIONS AUDIT").addFields(rows).setTimestamp(),],flags:MessageFlags.Ephemeral});
+  }
 
   if (interaction.commandName === "verification-status") {
     if (!interaction.memberPermissions?.has(PermissionFlagsBits.Administrator)) {
