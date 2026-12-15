@@ -130,16 +130,16 @@ a{color:inherit}
 .site{position:relative;width:min(1240px,calc(100% - 64px));margin:auto;min-height:100vh;display:flex;flex-direction:column}
 .site:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.12;background-image:linear-gradient(#c9b5ff12 1px,transparent 1px),linear-gradient(90deg,#c9b5ff12 1px,transparent 1px);background-size:64px 64px;mask-image:linear-gradient(90deg,transparent,#000 25%,#000 80%,transparent)}
 /* CINEMATIC FIRE + EMBER ATMOSPHERE */
-.site:after{content:"";position:fixed;z-index:-1;pointer-events:none;left:-12%;right:-12%;bottom:-15vh;height:48vh;background:radial-gradient(ellipse at 12% 100%,#ff3d1d38 0%,transparent 46%),radial-gradient(ellipse at 35% 100%,#ff8a1c26 0%,transparent 42%),radial-gradient(ellipse at 73% 100%,#9b42ff30 0%,transparent 45%),radial-gradient(ellipse at 94% 100%,#ff4a1d2e 0%,transparent 43%);filter:blur(28px);animation:fireGlow 5.5s ease-in-out infinite alternate}
+.site:after{content:"";position:fixed;z-index:-1;pointer-events:none;left:-12%;right:-12%;bottom:-15vh;height:48vh;background:radial-gradient(ellipse at 12% 100%,#8b5cf638 0%,transparent 46%),radial-gradient(ellipse at 35% 100%,#a855f738 0%,transparent 42%),radial-gradient(ellipse at 73% 100%,#9b42ff30 0%,transparent 45%),radial-gradient(ellipse at 94% 100%,#8b5cf62e 0%,transparent 43%);filter:blur(28px);animation:fireGlow 5.5s ease-in-out infinite alternate}
 .embers{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;contain:strict}
-.embers i{position:absolute;bottom:-24px;left:var(--x);width:var(--s);height:var(--s);border-radius:50%;opacity:0;background:radial-gradient(circle,#fff7c2 0%,#ffb347 28%,#ff542e 65%,transparent 74%);box-shadow:0 0 12px #ff642c,0 0 25px #ff3d1d77;animation:emberRise var(--d) linear var(--delay) infinite}
+.embers i{position:absolute;bottom:-24px;left:var(--x);width:var(--s);height:var(--s);border-radius:50%;opacity:0;background:radial-gradient(circle,#fff7c2 0%,#c4b5fd 28%,#a855f7 65%,transparent 74%);box-shadow:0 0 12px #8b5cf6,0 0 25px #8b5cf677;animation:emberRise var(--d) linear var(--delay) infinite}
 .embers i:nth-child(3n){background:radial-gradient(circle,#f5eaff 0%,#c69aff 34%,#8b5cf6 68%,transparent 75%);box-shadow:0 0 13px #a78bfa,0 0 25px #8b5cf677}
 @keyframes emberRise{0%{transform:translate3d(0,0,0) scale(.45) rotate(0deg);opacity:0}10%{opacity:.8}70%{opacity:.55}100%{transform:translate3d(var(--drift),-110vh,0) scale(1.15) rotate(160deg);opacity:0}}
 @keyframes fireGlow{from{transform:translateY(3%) scaleX(.96);opacity:.68}to{transform:translateY(-5%) scaleX(1.04);opacity:1}}
 .nav,.copy,.panel,.below,.footer{position:relative;z-index:1}
-.kicker{border-color:#ff9b5b55;background:linear-gradient(100deg,#381a2abd,#1c1024c9);box-shadow:0 8px 35px #ff5a251c,inset 0 1px #ffffff12}
-.kicker:before{background:#ffb45f;box-shadow:0 0 15px #ff713b,0 0 28px #ff4b22}
-h1 em{background:linear-gradient(100deg,#fff2d9 0%,#ffc17d 25%,#ff7548 48%,#c18aff 78%,#e4d5ff 100%);background-clip:text;-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 8px 30px #ff5a3d55)}
+.kicker{border-color:#a855f755;background:linear-gradient(100deg,#381a2abd,#1c1024c9);box-shadow:0 8px 35px #8b5cf61c,inset 0 1px #ffffff12}
+.kicker:before{background:#d8b4fe;box-shadow:0 0 15px #a855f7,0 0 28px #7c3aed}
+h1 em{background:linear-gradient(100deg,#f5eaff 0%,#d8b4fe 25%,#a78bfa 48%,#c18aff 78%,#e4d5ff 100%);background-clip:text;-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 8px 30px #8b5cf655)}
 .copy:after{background:linear-gradient(90deg,#ff7b42,#a78bfa,transparent);box-shadow:0 0 20px #ff653b}
 .panel{border-color:#d59cff55;box-shadow:0 35px 110px #000b,0 0 65px #8b5cf62b,0 0 35px #ff5a2414,inset 0 1px #ffffff1b}
 .panel:after{background:linear-gradient(90deg,transparent,#ffd2a2,#c6a0ff,transparent);box-shadow:0 0 22px #ff985c}
