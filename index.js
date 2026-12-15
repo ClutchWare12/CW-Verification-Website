@@ -274,6 +274,8 @@ function homePage() {
   `);
 }
 
+app.get("/health", (_req, res) => res.status(200).json({ ok: true, service: "cw-verification", bot: bot.isReady() }));
+
 app.get("/", (req, res) => res.send(homePage()));
 
 app.get("/auth/discord", throttle(10, 10 * 60 * 1000), (req, res) => {
