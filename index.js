@@ -129,6 +129,26 @@ body:after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;back
 a{color:inherit}
 .site{position:relative;width:min(1240px,calc(100% - 64px));margin:auto;min-height:100vh;display:flex;flex-direction:column}
 .site:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.12;background-image:linear-gradient(#c9b5ff12 1px,transparent 1px),linear-gradient(90deg,#c9b5ff12 1px,transparent 1px);background-size:64px 64px;mask-image:linear-gradient(90deg,transparent,#000 25%,#000 80%,transparent)}
+/* CINEMATIC FIRE + EMBER ATMOSPHERE */
+.site:after{content:"";position:fixed;z-index:-1;pointer-events:none;left:-12%;right:-12%;bottom:-15vh;height:48vh;background:radial-gradient(ellipse at 12% 100%,#ff3d1d38 0%,transparent 46%),radial-gradient(ellipse at 35% 100%,#ff8a1c26 0%,transparent 42%),radial-gradient(ellipse at 73% 100%,#9b42ff30 0%,transparent 45%),radial-gradient(ellipse at 94% 100%,#ff4a1d2e 0%,transparent 43%);filter:blur(28px);animation:fireGlow 5.5s ease-in-out infinite alternate}
+.embers{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;contain:strict}
+.embers i{position:absolute;bottom:-24px;left:var(--x);width:var(--s);height:var(--s);border-radius:50%;opacity:0;background:radial-gradient(circle,#fff7c2 0%,#ffb347 28%,#ff542e 65%,transparent 74%);box-shadow:0 0 12px #ff642c,0 0 25px #ff3d1d77;animation:emberRise var(--d) linear var(--delay) infinite}
+.embers i:nth-child(3n){background:radial-gradient(circle,#f5eaff 0%,#c69aff 34%,#8b5cf6 68%,transparent 75%);box-shadow:0 0 13px #a78bfa,0 0 25px #8b5cf677}
+@keyframes emberRise{0%{transform:translate3d(0,0,0) scale(.45) rotate(0deg);opacity:0}10%{opacity:.8}70%{opacity:.55}100%{transform:translate3d(var(--drift),-110vh,0) scale(1.15) rotate(160deg);opacity:0}}
+@keyframes fireGlow{from{transform:translateY(3%) scaleX(.96);opacity:.68}to{transform:translateY(-5%) scaleX(1.04);opacity:1}}
+.nav,.copy,.panel,.below,.footer{position:relative;z-index:1}
+.kicker{border-color:#ff9b5b55;background:linear-gradient(100deg,#381a2abd,#1c1024c9);box-shadow:0 8px 35px #ff5a251c,inset 0 1px #ffffff12}
+.kicker:before{background:#ffb45f;box-shadow:0 0 15px #ff713b,0 0 28px #ff4b22}
+h1 em{background:linear-gradient(100deg,#fff2d9 0%,#ffc17d 25%,#ff7548 48%,#c18aff 78%,#e4d5ff 100%);background-clip:text;-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 8px 30px #ff5a3d55)}
+.copy:after{background:linear-gradient(90deg,#ff7b42,#a78bfa,transparent);box-shadow:0 0 20px #ff653b}
+.panel{border-color:#d59cff55;box-shadow:0 35px 110px #000b,0 0 65px #8b5cf62b,0 0 35px #ff5a2414,inset 0 1px #ffffff1b}
+.panel:after{background:linear-gradient(90deg,transparent,#ffd2a2,#c6a0ff,transparent);box-shadow:0 0 22px #ff985c}
+.button{border-color:#ffd0a0a1;background:linear-gradient(105deg,#ff9a55 0%,#e65b49 34%,#9148ec 74%,#652cc7 100%);box-shadow:0 13px 38px #9b42d65c,0 0 25px #ff693d2b,inset 0 1px #ffffff9c}
+.button:hover{box-shadow:0 20px 48px #9b42d688,0 0 34px #ff693d55,inset 0 1px #ffffffb0}
+.info-icon{border-color:#ff9a5b55;background:linear-gradient(145deg,#ff7b3826,#8b5cf622);color:#ffd0a5}
+.secure{border-color:#ffb56b44;background:linear-gradient(90deg,#10b98113,#ff9b5b12)}
+@media(prefers-reduced-motion:reduce){.site:after,.embers i{animation:none!important;display:none}}
+
 .nav{height:94px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff18;position:relative}
 .brand{display:flex;align-items:center;gap:14px;font-size:14px;font-weight:900;letter-spacing:3px}
 .logo{width:46px;height:46px;display:grid;place-items:center;border-radius:15px;background:linear-gradient(145deg,#d6c5ff 0%,#9865ff 42%,#5520bd 100%);box-shadow:0 8px 35px #8b5cf677,inset 0 1px #ffffffb8;color:#fff;font-size:18px;letter-spacing:-1px;position:relative}
@@ -187,6 +207,26 @@ h1 em{font-style:normal;background:linear-gradient(100deg,#f0eaff 0%,#c5aaff 38%
 </style>
 </head>
 <body>
+<div class="embers" aria-hidden="true">
+  <i style="--x:7%;--s:3px;--d:9s;--delay:-0s;--drift:18px"></i>
+  <i style="--x:44%;--s:5px;--d:11s;--delay:-3s;--drift:-31px"></i>
+  <i style="--x:81%;--s:7px;--d:13s;--delay:-6s;--drift:44px"></i>
+  <i style="--x:18%;--s:9px;--d:15s;--delay:-9s;--drift:-57px"></i>
+  <i style="--x:55%;--s:3px;--d:17s;--delay:-12s;--drift:70px"></i>
+  <i style="--x:92%;--s:5px;--d:19s;--delay:-15s;--drift:-18px"></i>
+  <i style="--x:29%;--s:7px;--d:9s;--delay:-1s;--drift:31px"></i>
+  <i style="--x:66%;--s:9px;--d:11s;--delay:-4s;--drift:-44px"></i>
+  <i style="--x:3%;--s:3px;--d:13s;--delay:-7s;--drift:57px"></i>
+  <i style="--x:40%;--s:5px;--d:15s;--delay:-10s;--drift:-70px"></i>
+  <i style="--x:77%;--s:7px;--d:17s;--delay:-13s;--drift:18px"></i>
+  <i style="--x:14%;--s:9px;--d:19s;--delay:-16s;--drift:-31px"></i>
+  <i style="--x:51%;--s:3px;--d:9s;--delay:-2s;--drift:44px"></i>
+  <i style="--x:88%;--s:5px;--d:11s;--delay:-5s;--drift:-57px"></i>
+  <i style="--x:25%;--s:7px;--d:13s;--delay:-8s;--drift:70px"></i>
+  <i style="--x:62%;--s:9px;--d:15s;--delay:-11s;--drift:-18px"></i>
+  <i style="--x:99%;--s:3px;--d:17s;--delay:-14s;--drift:31px"></i>
+  <i style="--x:36%;--s:5px;--d:19s;--delay:-0s;--drift:-44px"></i>
+</div>
 <div class="site">
   <header class="nav">
     <div class="brand"><div class="logo">CW</div><span>CLUTCHWARE</span></div>
