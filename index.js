@@ -69,32 +69,61 @@ function page(title, content) {
 <title>${title} | CLUTCHWARE</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
-* { box-sizing: border-box; }
-:root { color-scheme: dark; }
-body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 28px 18px; overflow-x: hidden; background: linear-gradient(180deg, rgba(5, 3, 12, .48), rgba(5, 3, 12, .72)), url("https://raw.githubusercontent.com/ClutchWare12/CW-Verification-Website/main/cw-purple-black-anime-wallpaper-image-1-cc5264.jpg") center center / cover fixed no-repeat, #07070c; color: #fff; font-family: Inter, Arial, sans-serif; }
-body:before, body:after { content: ""; position: fixed; width: 340px; height: 340px; border: 1px solid #a78bfa18; border-radius: 50%; pointer-events: none; }
-body:before { top: -190px; right: -100px; box-shadow: 0 0 0 35px #a78bfa08, 0 0 0 70px #a78bfa06; }
-body:after { bottom: -220px; left: -120px; box-shadow: 0 0 0 35px #a78bfa08, 0 0 0 70px #a78bfa06; }
-.card { position: relative; width: 100%; max-width: 560px; padding: 48px 42px 34px; text-align: center; background: linear-gradient(145deg, #171421f5, #0e0d16f5); border: 1px solid #8b5cf64a; border-radius: 26px; box-shadow: 0 28px 100px #0009, 0 0 65px #8b5cf61c, inset 0 1px #ffffff12; backdrop-filter: blur(18px); }
-.logo { display: inline-flex; width: 68px; height: 68px; align-items: center; justify-content: center; border-radius: 20px; color: white; font-size: 27px; font-weight: 900; letter-spacing: -1px; background: linear-gradient(145deg, #a78bfa, #6d28d9); box-shadow: 0 10px 35px #8b5cf655, inset 0 1px #ffffff55; }
-.eyebrow { margin: 24px 0 0; color: #b9a5ff; font-size: 11px; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; }
-h1 { margin: 13px 0 12px; font-size: clamp(28px, 6vw, 39px); line-height: 1.12; letter-spacing: -1.5px; }
-p { color: #aaa6b8; line-height: 1.75; font-size: 14px; }
-.button { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 30px; padding: 17px 20px; border: 1px solid #c4b5fd55; border-radius: 13px; background: linear-gradient(100deg, #8b5cf6, #6d35d4); color: white; text-decoration: none; font-weight: 800; font-size: 14px; letter-spacing: .3px; box-shadow: 0 12px 30px #7c3aed3d; transition: transform .2s, box-shadow .2s, filter .2s; }
-.button:hover { transform: translateY(-2px); filter: brightness(1.12); box-shadow: 0 16px 38px #7c3aed66; }
-.features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 26px; }
-.feature { padding: 13px 7px; border: 1px solid #ffffff12; border-radius: 12px; background: #ffffff06; color: #c9c3d6; font-size: 11px; font-weight: 600; }
-.feature span { display: block; margin-bottom: 7px; font-size: 17px; }
-.footer { margin-top: 30px; padding-top: 20px; border-top: 1px solid #ffffff10; color: #777184; font-size: 10px; font-weight: 700; letter-spacing: 2px; }
-.status { font-size: 54px; filter: drop-shadow(0 0 18px #a78bfa88); }
-@media (max-width: 480px) { .card { padding: 36px 22px 26px; border-radius: 21px; } .features { gap: 7px; } .feature { font-size: 10px; } }
+:root{color-scheme:dark;--purple:#a78bfa;--violet:#7c3aed;--muted:#b9b2ca}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;overflow-x:hidden;background:#08060e;color:#fff;font-family:Inter,Arial,sans-serif}
+body:before{content:"";position:fixed;inset:0;z-index:-2;background:linear-gradient(90deg,rgba(5,3,12,.92) 0%,rgba(7,4,15,.78) 48%,rgba(5,3,12,.56) 100%),url("https://raw.githubusercontent.com/ClutchWare12/CW-Verification-Website/main/cw-purple-black-anime-wallpaper-image-1-cc5264.jpg") center/cover fixed no-repeat}
+body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 72% 45%,#8b5cf626,transparent 42%),linear-gradient(180deg,transparent 65%,#08060ef2)}
+a{color:inherit}
+.site{width:min(1160px,calc(100% - 48px));margin:auto;min-height:100vh;display:flex;flex-direction:column}
+.nav{height:88px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff16}
+.brand{display:flex;align-items:center;gap:13px;font-size:14px;font-weight:900;letter-spacing:2.5px}
+.logo{width:43px;height:43px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(145deg,#b69aff,#6d28d9);box-shadow:0 7px 28px #8b5cf655,inset 0 1px #ffffff80;font-size:17px;letter-spacing:-1px}
+.nav-tag{border:1px solid #c4b5fd38;border-radius:99px;padding:9px 14px;color:#d8cbff;font-size:10px;font-weight:800;letter-spacing:1.7px;background:#120d20a8}
+main{flex:1;display:grid;grid-template-columns:1.12fr .88fr;align-items:center;gap:70px;padding:74px 0 82px}
+.copy{max-width:650px}
+.kicker{display:inline-flex;align-items:center;gap:9px;padding:9px 13px;border:1px solid #b99cff44;border-radius:99px;background:#180f2b99;color:#d8c8ff;font-size:10px;font-weight:800;letter-spacing:2.2px}
+.kicker:before{content:"";width:7px;height:7px;border-radius:50%;background:#b69aff;box-shadow:0 0 13px #b69aff}
+h1{margin:25px 0 18px;font-size:clamp(46px,6.2vw,76px);line-height:.99;letter-spacing:-4px;font-weight:900}
+h1 em{font-style:normal;color:#b69aff;text-shadow:0 0 35px #8b5cf655}
+.lead{max-width:530px;color:#c0b9cc;font-size:16px;line-height:1.85}
+.points{display:flex;flex-wrap:wrap;gap:18px;margin-top:30px;color:#d9d2e5;font-size:12px;font-weight:600}
+.points span{display:flex;align-items:center;gap:8px}
+.points b{color:#c4aaff;font-size:15px}
+.panel{position:relative;padding:36px;border:1px solid #c4b5fd38;border-radius:25px;background:linear-gradient(145deg,rgba(25,19,39,.91),rgba(10,8,17,.92));box-shadow:0 30px 100px #0009,0 0 70px #8b5cf622,inset 0 1px #ffffff16;backdrop-filter:blur(22px)}
+.panel:before{content:"";position:absolute;inset:-1px;border-radius:25px;padding:1px;background:linear-gradient(135deg,#c4b5fd66,transparent 40%,#8b5cf633);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.panel-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}
+.panel-label{font-size:10px;font-weight:900;letter-spacing:2.3px;color:#cbbaff}
+.secure{font-size:10px;color:#a8e6c2;border:1px solid #6ee7b733;border-radius:99px;padding:7px 10px;background:#10b98112}
+.panel h2{margin:0 0 10px;font-size:27px;letter-spacing:-1px}
+.panel p{margin:0;color:#aaa2b9;font-size:13px;line-height:1.8}
+.button{width:100%;display:flex;align-items:center;justify-content:center;gap:12px;margin-top:27px;padding:18px 20px;border:1px solid #d4c5ff66;border-radius:13px;background:linear-gradient(105deg,#9b6cff,#6d35d4);color:white;text-decoration:none;font-size:12px;font-weight:900;letter-spacing:1.2px;box-shadow:0 12px 34px #7c3aed55,inset 0 1px #ffffff55;transition:transform .2s,filter .2s,box-shadow .2s}
+.button:hover{transform:translateY(-3px);filter:brightness(1.12);box-shadow:0 18px 42px #7c3aed77}
+.steps{display:grid;gap:14px;margin-top:27px}
+.step{display:flex;align-items:center;gap:13px;color:#c9c2d3;font-size:12px}
+.step i{width:29px;height:29px;display:grid;place-items:center;border:1px solid #a78bfa44;border-radius:9px;background:#8b5cf61c;color:#d7c8ff;font-size:12px;font-style:normal;font-weight:800}
+.divider{height:1px;background:#ffffff13;margin:25px 0 17px}
+.panel-note{text-align:center;font-size:10px!important;color:#827a91!important}
+.footer{display:flex;justify-content:space-between;gap:15px;padding:22px 0 28px;border-top:1px solid #ffffff17;color:#81798d;font-size:10px;letter-spacing:1.3px}
+.footer strong{color:#b9a5ff}
+.status{font-size:56px;filter:drop-shadow(0 0 20px #a78bfa99);margin-bottom:15px}
+.card{width:min(560px,100%);margin:auto;padding:45px;text-align:center;border:1px solid #c4b5fd44;border-radius:25px;background:linear-gradient(145deg,#191326f2,#0c0914f2);box-shadow:0 28px 100px #000b,0 0 65px #8b5cf622;backdrop-filter:blur(20px)}
+.card .logo{margin:0 auto 25px;width:62px;height:62px;font-size:23px}
+.card h1{font-size:clamp(32px,6vw,46px);letter-spacing:-2px;line-height:1.08;margin:12px 0}
+.card p{color:#b9b2c6;line-height:1.8;font-size:14px}
+@media(max-width:850px){main{grid-template-columns:1fr;gap:42px;padding:58px 0}.copy{max-width:700px}h1{font-size:clamp(48px,10vw,70px)}.panel{max-width:560px;width:100%}}
+@media(max-width:520px){.site{width:min(100% - 32px,1160px)}.nav{height:72px}.nav-tag{font-size:8px;letter-spacing:1px}.brand{font-size:12px}main{padding:48px 0}.lead{font-size:14px}h1{letter-spacing:-2.5px}.panel{padding:25px 21px;border-radius:20px}.footer{flex-direction:column;text-align:center}.card{padding:34px 23px}}
 </style>
 </head>
 <body>
-<div class="card">
-  <div class="logo">CW</div>
+<div class="site">
+  <header class="nav">
+    <div class="brand"><div class="logo">CW</div><span>CLUTCHWARE</span></div>
+    <div class="nav-tag">OFFICIAL COMMUNITY</div>
+  </header>
   ${content}
-  <div class="footer">CLUTCHWARE • OFFICIAL VERIFICATION</div>
+  <footer class="footer"><span>© CLUTCHWARE COMMUNITY</span><span><strong>SECURE</strong> DISCORD VERIFICATION</span></footer>
 </div>
 </body>
 </html>`;
@@ -102,15 +131,31 @@ p { color: #aaa6b8; line-height: 1.75; font-size: 14px; }
 
 function homePage() {
   return page("Verify", `
-    <div class="eyebrow">CLUTCHWARE COMMUNITY</div>
-    <h1>Unlock your<br>ClutchWare access.</h1>
-    <p>One quick, secure Discord check and you're in. Verify your account to unlock the community and receive your member roles automatically.</p>
-    <a class="button" href="/auth/discord"><span>✦</span> VERIFY WITH DISCORD <span>→</span></a>
-    <div class="features">
-      <div class="feature"><span>🔒</span>Secure login</div>
-      <div class="feature"><span>⚡</span>Instant roles</div>
-      <div class="feature"><span>💜</span>Community access</div>
-    </div>
+    <main>
+      <section class="copy">
+        <div class="kicker">THE OFFICIAL CLUTCHWARE EXPERIENCE</div>
+        <h1>YOUR NEXT<br>LEVEL STARTS<br><em>HERE.</em></h1>
+        <p class="lead">Welcome to ClutchWare. Get verified in seconds, unlock your place in the community, and get straight into everything the server has to offer.</p>
+        <div class="points">
+          <span><b>✦</b> Built for the community</span>
+          <span><b>✦</b> Fast role activation</span>
+          <span><b>✦</b> Discord-secured login</span>
+        </div>
+      </section>
+      <section class="panel">
+        <div class="panel-top"><span class="panel-label">MEMBER ACCESS</span><span class="secure">● SECURE SYSTEM</span></div>
+        <h2>Ready to get in?</h2>
+        <p>Connect your Discord account to confirm you're a member of our server. Once verified, your member roles are added automatically.</p>
+        <a class="button" href="/auth/discord"><span>✦</span> CONTINUE WITH DISCORD <span>→</span></a>
+        <div class="steps">
+          <div class="step"><i>01</i><span>Click continue with Discord</span></div>
+          <div class="step"><i>02</i><span>Authorise your Discord account</span></div>
+          <div class="step"><i>03</i><span>Receive your CW member roles</span></div>
+        </div>
+        <div class="divider"></div>
+        <p class="panel-note">We only use Discord to confirm your account and server membership.</p>
+      </section>
+    </main>
   `);
 }
 
