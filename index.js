@@ -140,13 +140,13 @@ a{color:inherit}
 .kicker{border-color:#a855f755;background:linear-gradient(100deg,#381a2abd,#1c1024c9);box-shadow:0 8px 35px #8b5cf61c,inset 0 1px #ffffff12}
 .kicker:before{background:#d8b4fe;box-shadow:0 0 15px #a855f7,0 0 28px #7c3aed}
 h1 em{background:linear-gradient(100deg,#f5eaff 0%,#d8b4fe 25%,#a78bfa 48%,#c18aff 78%,#e4d5ff 100%);background-clip:text;-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 8px 30px #8b5cf655)}
-.copy:after{background:linear-gradient(90deg,#ff7b42,#a78bfa,transparent);box-shadow:0 0 20px #ff653b}
-.panel{border-color:#d59cff55;box-shadow:0 35px 110px #000b,0 0 65px #8b5cf62b,0 0 35px #ff5a2414,inset 0 1px #ffffff1b}
-.panel:after{background:linear-gradient(90deg,transparent,#ffd2a2,#c6a0ff,transparent);box-shadow:0 0 22px #ff985c}
-.button{border-color:#ffd0a0a1;background:linear-gradient(105deg,#ff9a55 0%,#e65b49 34%,#9148ec 74%,#652cc7 100%);box-shadow:0 13px 38px #9b42d65c,0 0 25px #ff693d2b,inset 0 1px #ffffff9c}
-.button:hover{box-shadow:0 20px 48px #9b42d688,0 0 34px #ff693d55,inset 0 1px #ffffffb0}
-.info-icon{border-color:#ff9a5b55;background:linear-gradient(145deg,#ff7b3826,#8b5cf622);color:#ffd0a5}
-.secure{border-color:#ffb56b44;background:linear-gradient(90deg,#10b98113,#ff9b5b12)}
+.copy:after{background:linear-gradient(90deg,#a855f7,#a78bfa,transparent);box-shadow:0 0 20px #8b5cf6}
+.panel{border-color:#d59cff55;box-shadow:0 35px 110px #000b,0 0 65px #8b5cf62b,0 0 35px #8b5cf614,inset 0 1px #ffffff1b}
+.panel:after{background:linear-gradient(90deg,transparent,#e9d5ff,#c6a0ff,transparent);box-shadow:0 0 22px #c4b5fd}
+.button{border-color:#d8b4fe;background:linear-gradient(105deg,#a78bfa 0%,#8b5cf6 34%,#9148ec 74%,#652cc7 100%);box-shadow:0 13px 38px #9b42d65c,0 0 25px #8b5cf62b,inset 0 1px #ffffff9c}
+.button:hover{box-shadow:0 20px 48px #9b42d688,0 0 34px #8b5cf655,inset 0 1px #ffffffb0}
+.info-icon{border-color:#a855f755;background:linear-gradient(145deg,#8b5cf626,#8b5cf622);color:#e9d5ff}
+.secure{border-color:#a855f744;background:linear-gradient(90deg,#10b98113,#8b5cf612)}
 @media(prefers-reduced-motion:reduce){.site:after,.embers i{animation:none!important;display:none}}
 
 .nav{height:94px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff18;position:relative}
