@@ -71,7 +71,7 @@ function page(title, content) {
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
 * { box-sizing: border-box; }
 :root { color-scheme: dark; }
-body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 28px 18px; overflow-x: hidden; background: radial-gradient(ellipse at 18% 15%, #55269a55 0, transparent 38%), radial-gradient(ellipse at 85% 82%, #39207844 0, transparent 35%), #07070c; color: #fff; font-family: Inter, Arial, sans-serif; }
+body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 28px 18px; overflow-x: hidden; background: linear-gradient(180deg, rgba(5, 3, 12, .48), rgba(5, 3, 12, .72)), url("https://raw.githubusercontent.com/ClutchWare12/CW-Verification-Website/main/cw-purple-black-anime-wallpaper-image-1-cc5264.jpg") center center / cover fixed no-repeat, #07070c; color: #fff; font-family: Inter, Arial, sans-serif; }
 body:before, body:after { content: ""; position: fixed; width: 340px; height: 340px; border: 1px solid #a78bfa18; border-radius: 50%; pointer-events: none; }
 body:before { top: -190px; right: -100px; box-shadow: 0 0 0 35px #a78bfa08, 0 0 0 70px #a78bfa06; }
 body:after { bottom: -220px; left: -120px; box-shadow: 0 0 0 35px #a78bfa08, 0 0 0 70px #a78bfa06; }
