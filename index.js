@@ -27,6 +27,7 @@ const {
   BOT_TOKEN,
   GUILD_ID,
   VERIFIED_ROLE_ID,
+  CW_MEMBER_ROLE_ID,
   BASE_URL,
   SESSION_SECRET
 } = process.env;
@@ -368,7 +369,7 @@ app.get("/callback", throttle(20, 10 * 60 * 1000), async (req, res) => {
     }
 
     // Give both roles only after Discord has confirmed this member is in the server.
-    const roleIds = [VERIFIED_ROLE_ID, "1578183915817009236"];
+    const roleIds = [VERIFIED_ROLE_ID, CW_MEMBER_ROLE_ID || "1578183915817009236"];
     for (const roleId of [...new Set(roleIds)]) {
       const roleResponse = await fetch(
         `https://discord.com/api/v10/guilds/${GUILD_ID}/members/${user.id}/roles/${roleId}`,
@@ -440,12 +441,14 @@ bot.on("interactionCreate", async interaction => {
     const guild = await bot.guilds.fetch(GUILD_ID).catch(() => null);
     const roles = guild ? await guild.roles.fetch().catch(() => null) : null;
     const verifiedRole = roles?.get(VERIFIED_ROLE_ID);
+    const memberRole = roles?.get(CW_MEMBER_ROLE_ID || "1578183915817009236");
     const embed = new EmbedBuilder().setColor(0x8B5CF6).setTitle("💜 CLUTCHWARE VERIFICATION STATUS")
       .addFields(
         { name: "Discord bot", value: bot.isReady() ? "Online" : "Connecting", inline: true },
         { name: "Website", value: baseUrl, inline: true },
         { name: "Guild", value: guild ? "Connected" : "Unavailable", inline: true },
-        { name: "Verified role", value: verifiedRole ? verifiedRole.name : "Configured role not found", inline: true },
+        { name: "CW Verified role", value: verifiedRole ? verifiedRole.name : "Configured role not found", inline: true },
+        { name: "CW Member role", value: memberRole ? memberRole.name : "Configured role not found", inline: true },
         { name: "OAuth configuration", value: DISCORD_CLIENT_ID && DISCORD_CLIENT_SECRET && SESSION_SECRET ? "Environment values present" : "Missing values", inline: true }
       ).setTimestamp();
     return interaction.reply({ embeds: [embed], flags: MessageFlags.Ephemeral });
