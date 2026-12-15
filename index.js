@@ -215,13 +215,8 @@ app.get("/", (req, res) => res.send(homePage()));
 app.get("/auth/discord", throttle(10, 10 * 60 * 1000), (req, res) => {
   const state = crypto.randomBytes(32).toString("hex");
   pendingStates.set(state, Date.now());
-  res.cookie("cw_oauth_state", `${state}.${signState(state)}`, {
-    httpOnly: true,
-    secure: true,
-    sameSite: "lax",
-    maxAge: 10 * 60 * 1000,
-    path: "/"
-  });
+  const signedState = encodeURIComponent(`${state}.${signState(state)}`);
+  res.setHeader("Set-Cookie", `cw_oauth_state=${signedState}; Max-Age=600; Path=/; HttpOnly; Secure; SameSite=Lax`);
 
   const cleanup = setTimeout(() => pendingStates.delete(state), 10 * 60 * 1000);
   if (cleanup.unref) cleanup.unref();
@@ -240,7 +235,7 @@ app.get("/auth/discord", throttle(10, 10 * 60 * 1000), (req, res) => {
 app.get("/callback", throttle(20, 10 * 60 * 1000), async (req, res) => {
   const { code, state } = req.query;
   const stateCookie = readCookie(req, "cw_oauth_state");
-  res.clearCookie("cw_oauth_state", { httpOnly: true, secure: true, sameSite: "lax", path: "/" });
+  res.setHeader("Set-Cookie", "cw_oauth_state=; Max-Age=0; Path=/; HttpOnly; Secure; SameSite=Lax");
 
   if (!code || typeof code !== "string" || !state || typeof state !== "string" || state.length > 256) {
     return res.status(400).send(page("Error", "<h1>Verification failed</h1><p>Invalid verification request. Please try again.</p>"));
