@@ -68,16 +68,26 @@ function page(title, content) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${title} | CLUTCHWARE</title>
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
 * { box-sizing: border-box; }
-body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; background: #08080d; color: white; font-family: Arial, sans-serif; }
-.card { width: 100%; max-width: 460px; padding: 42px 30px; text-align: center; background: #11111b; border: 1px solid #34204f; border-radius: 18px; box-shadow: 0 0 45px #8b5cf622; }
-.logo { color: #a78bfa; font-size: 34px; font-weight: 900; letter-spacing: 3px; }
-h1 { font-size: 26px; margin: 24px 0 12px; }
-p { color: #aaa7b8; line-height: 1.6; }
-.button { display: block; margin-top: 28px; padding: 16px; border-radius: 9px; background: #8b5cf6; color: white; text-decoration: none; font-weight: bold; transition: .2s; }
-.button:hover { background: #7543df; }
-.footer { margin-top: 30px; color: #716b80; font-size: 12px; letter-spacing: 2px; }
-.status { font-size: 48px; }
+:root { color-scheme: dark; }
+body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 28px 18px; overflow-x: hidden; background: radial-gradient(ellipse at 18% 15%, #55269a55 0, transparent 38%), radial-gradient(ellipse at 85% 82%, #39207844 0, transparent 35%), #07070c; color: #fff; font-family: Inter, Arial, sans-serif; }
+body:before, body:after { content: ""; position: fixed; width: 340px; height: 340px; border: 1px solid #a78bfa18; border-radius: 50%; pointer-events: none; }
+body:before { top: -190px; right: -100px; box-shadow: 0 0 0 35px #a78bfa08, 0 0 0 70px #a78bfa06; }
+body:after { bottom: -220px; left: -120px; box-shadow: 0 0 0 35px #a78bfa08, 0 0 0 70px #a78bfa06; }
+.card { position: relative; width: 100%; max-width: 560px; padding: 48px 42px 34px; text-align: center; background: linear-gradient(145deg, #171421f5, #0e0d16f5); border: 1px solid #8b5cf64a; border-radius: 26px; box-shadow: 0 28px 100px #0009, 0 0 65px #8b5cf61c, inset 0 1px #ffffff12; backdrop-filter: blur(18px); }
+.logo { display: inline-flex; width: 68px; height: 68px; align-items: center; justify-content: center; border-radius: 20px; color: white; font-size: 27px; font-weight: 900; letter-spacing: -1px; background: linear-gradient(145deg, #a78bfa, #6d28d9); box-shadow: 0 10px 35px #8b5cf655, inset 0 1px #ffffff55; }
+.eyebrow { margin: 24px 0 0; color: #b9a5ff; font-size: 11px; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; }
+h1 { margin: 13px 0 12px; font-size: clamp(28px, 6vw, 39px); line-height: 1.12; letter-spacing: -1.5px; }
+p { color: #aaa6b8; line-height: 1.75; font-size: 14px; }
+.button { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 30px; padding: 17px 20px; border: 1px solid #c4b5fd55; border-radius: 13px; background: linear-gradient(100deg, #8b5cf6, #6d35d4); color: white; text-decoration: none; font-weight: 800; font-size: 14px; letter-spacing: .3px; box-shadow: 0 12px 30px #7c3aed3d; transition: transform .2s, box-shadow .2s, filter .2s; }
+.button:hover { transform: translateY(-2px); filter: brightness(1.12); box-shadow: 0 16px 38px #7c3aed66; }
+.features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 26px; }
+.feature { padding: 13px 7px; border: 1px solid #ffffff12; border-radius: 12px; background: #ffffff06; color: #c9c3d6; font-size: 11px; font-weight: 600; }
+.feature span { display: block; margin-bottom: 7px; font-size: 17px; }
+.footer { margin-top: 30px; padding-top: 20px; border-top: 1px solid #ffffff10; color: #777184; font-size: 10px; font-weight: 700; letter-spacing: 2px; }
+.status { font-size: 54px; filter: drop-shadow(0 0 18px #a78bfa88); }
+@media (max-width: 480px) { .card { padding: 36px 22px 26px; border-radius: 21px; } .features { gap: 7px; } .feature { font-size: 10px; } }
 </style>
 </head>
 <body>
@@ -92,9 +102,15 @@ p { color: #aaa7b8; line-height: 1.6; }
 
 function homePage() {
   return page("Verify", `
-    <h1>Discord Verification</h1>
-    <p>Welcome to ClutchWare. Connect your Discord account below to verify your membership and receive your CW-verified role.</p>
-    <a class="button" href="/auth/discord">VERIFY WITH DISCORD</a>
+    <div class="eyebrow">CLUTCHWARE COMMUNITY</div>
+    <h1>Unlock your<br>ClutchWare access.</h1>
+    <p>One quick, secure Discord check and you're in. Verify your account to unlock the community and receive your member roles automatically.</p>
+    <a class="button" href="/auth/discord"><span>✦</span> VERIFY WITH DISCORD <span>→</span></a>
+    <div class="features">
+      <div class="feature"><span>🔒</span>Secure login</div>
+      <div class="feature"><span>⚡</span>Instant roles</div>
+      <div class="feature"><span>💜</span>Community access</div>
+    </div>
   `);
 }
 
@@ -180,25 +196,29 @@ app.get("/callback", async (req, res) => {
       throw new Error("The bot could not check your server membership.");
     }
 
-    const roleResponse = await fetch(
-      `https://discord.com/api/v10/guilds/${GUILD_ID}/members/${user.id}/roles/${VERIFIED_ROLE_ID}`,
-      {
-        method: "PUT",
-        headers: { Authorization: `Bot ${BOT_TOKEN}` }
-      }
-    );
+    // Give both roles only after Discord has confirmed this member is in the server.
+    const roleIds = [VERIFIED_ROLE_ID, "1578183915817009236"];
+    for (const roleId of [...new Set(roleIds)]) {
+      const roleResponse = await fetch(
+        `https://discord.com/api/v10/guilds/${GUILD_ID}/members/${user.id}/roles/${roleId}`,
+        {
+          method: "PUT",
+          headers: { Authorization: `Bot ${BOT_TOKEN}` }
+        }
+      );
 
-    if (!roleResponse.ok) {
-      const error = await roleResponse.text();
-      console.error("Role assignment failed:", roleResponse.status, error);
-      throw new Error("The verified role could not be assigned. Please contact server support.");
+      if (!roleResponse.ok) {
+        const error = await roleResponse.text();
+        console.error(`Role assignment failed for ${roleId}:`, roleResponse.status, error);
+        throw new Error("A verification role could not be assigned. Please contact server support.");
+      }
     }
 
     return res.send(page("Verified", `
       <div class="status">💜</div>
       <h1>Successfully Verified!</h1>
       <p>Welcome to ClutchWare, ${escapeHtml(user.global_name || user.username)}.</p>
-      <p>Your CW-verified role has been assigned. You can now return to Discord.</p>
+      <p>Your CW-verified and CW Member roles have been assigned. You're all set — head back to Discord!</p>
       <a class="button" href="https://discord.com/channels/${GUILD_ID}">RETURN TO DISCORD</a>
     `));
   } catch (error) {
@@ -250,11 +270,11 @@ bot.on("interactionCreate", async interaction => {
     .setDescription(
       "Welcome to **ClutchWare**!\n\n" +
       "To unlock the server, verify your Discord account using the secure website below. " +
-      "Once completed, your **CW-verified** role will be added automatically."
+      "Once completed, your **CW-verified** and **CW Member** roles will be added automatically."
     )
     .addFields({
       name: "How to verify",
-      value: "1. Click **Verify Now** below.\n2. Log in with Discord.\n3. Receive your **CW-verified** role."
+      value: "1. Click **Verify Now** below.\n2. Log in with Discord.\n3. Receive your **CW-verified** and **CW Member** roles."
     })
     .setFooter({ text: "CLUTCHWARE • OFFICIAL VERIFICATION" });
 
