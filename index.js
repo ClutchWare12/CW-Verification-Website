@@ -49,6 +49,57 @@ if (required.some(value => !value)) {
 const baseUrl = BASE_URL.replace(/\/$/, "");
 const redirectUri = `${baseUrl}/callback`;
 const pendingStates = new Map();
+const rateBuckets = new Map();
+
+// Basic security headers and short-lived request throttling.
+app.disable("x-powered-by");
+app.use((req, res, next) => {
+  res.setHeader("X-Content-Type-Options", "nosniff");
+  res.setHeader("X-Frame-Options", "DENY");
+  res.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
+  res.setHeader("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
+  res.setHeader("Cross-Origin-Opener-Policy", "same-origin-allow-popups");
+  res.setHeader("Content-Security-Policy", "default-src 'self'; img-src 'self' data: https://raw.githubusercontent.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self' https://discord.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self' https://discord.com");
+  if (req.path === "/" || req.path === "/auth/discord" || req.path === "/callback") {
+    res.setHeader("Cache-Control", "no-store, max-age=0");
+    res.setHeader("Pragma", "no-cache");
+  }
+  next();
+});
+
+function throttle(limit, windowMs) {
+  return (req, res, next) => {
+    const key = req.ip || req.socket.remoteAddress || "unknown";
+    const now = Date.now();
+    let bucket = rateBuckets.get(key);
+    if (!bucket || now - bucket.startedAt >= windowMs) {
+      bucket = { startedAt: now, count: 0 };
+      rateBuckets.set(key, bucket);
+    }
+    bucket.count += 1;
+    if (bucket.count > limit) {
+      res.setHeader("Retry-After", String(Math.ceil((windowMs - (now - bucket.startedAt)) / 1000)));
+      return res.status(429).send(page("Slow Down", "<h1>Take a moment</h1><p>Too many attempts. Please wait a little and try again.</p><a class=\\"button\\" href=\\"/\\">BACK TO VERIFICATION</a>"));
+    }
+    next();
+  };
+}
+
+function signState(state) {
+  return crypto.createHmac("sha256", SESSION_SECRET).update(state).digest("hex");
+}
+
+function readCookie(req, name) {
+  const cookies = (req.headers.cookie || "").split(";");
+  const entry = cookies.map(part => part.trim()).find(part => part.startsWith(name + "="));
+  return entry ? decodeURIComponent(entry.slice(name.length + 1)) : "";
+}
+
+function safeEqual(a, b) {
+  const left = Buffer.from(String(a));
+  const right = Buffer.from(String(b));
+  return left.length === right.length && crypto.timingSafeEqual(left, right);
+}
 
 function escapeHtml(value) {
   return String(value).replace(/[&<>"']/g, character => ({
@@ -161,9 +212,16 @@ function homePage() {
 
 app.get("/", (req, res) => res.send(homePage()));
 
-app.get("/auth/discord", (req, res) => {
+app.get("/auth/discord", throttle(10, 10 * 60 * 1000), (req, res) => {
   const state = crypto.randomBytes(32).toString("hex");
   pendingStates.set(state, Date.now());
+  res.cookie("cw_oauth_state", `${state}.${signState(state)}`, {
+    httpOnly: true,
+    secure: true,
+    sameSite: "lax",
+    maxAge: 10 * 60 * 1000,
+    path: "/"
+  });
 
   const cleanup = setTimeout(() => pendingStates.delete(state), 10 * 60 * 1000);
   if (cleanup.unref) cleanup.unref();
@@ -179,11 +237,18 @@ app.get("/auth/discord", (req, res) => {
   res.redirect(`https://discord.com/oauth2/authorize?${params.toString()}`);
 });
 
-app.get("/callback", async (req, res) => {
+app.get("/callback", throttle(20, 10 * 60 * 1000), async (req, res) => {
   const { code, state } = req.query;
+  const stateCookie = readCookie(req, "cw_oauth_state");
+  res.clearCookie("cw_oauth_state", { httpOnly: true, secure: true, sameSite: "lax", path: "/" });
 
-  if (!code || !state || typeof state !== "string") {
+  if (!code || typeof code !== "string" || !state || typeof state !== "string" || state.length > 256) {
     return res.status(400).send(page("Error", "<h1>Verification failed</h1><p>Invalid verification request. Please try again.</p>"));
+  }
+
+  const [cookieState, cookieSignature] = stateCookie.split(".");
+  if (!cookieState || !cookieSignature || !safeEqual(cookieState, state) || !safeEqual(cookieSignature, signState(state))) {
+    return res.status(400).send(page("Invalid Session", "<h1>Verification session expired</h1><p>Please return to the verification page and start again.</p><a class=\\"button\\" href=\\"/\\">TRY AGAIN</a>"));
   }
 
   const created = pendingStates.get(state);
