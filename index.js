@@ -79,7 +79,7 @@ function throttle(limit, windowMs) {
     bucket.count += 1;
     if (bucket.count > limit) {
       res.setHeader("Retry-After", String(Math.ceil((windowMs - (now - bucket.startedAt)) / 1000)));
-      return res.status(429).send(page("Slow Down", "<h1>Take a moment</h1><p>Too many attempts. Please wait a little and try again.</p><a class=\\"button\\" href=\\"/\\">BACK TO VERIFICATION</a>"));
+      return res.status(429).send(page("Slow Down", `<h1>Take a moment</h1><p>Too many attempts. Please wait a little and try again.</p><a class="button" href="/">BACK TO VERIFICATION</a>`));
     }
     next();
   };
@@ -243,7 +243,7 @@ app.get("/callback", throttle(20, 10 * 60 * 1000), async (req, res) => {
 
   const [cookieState, cookieSignature] = stateCookie.split(".");
   if (!cookieState || !cookieSignature || !safeEqual(cookieState, state) || !safeEqual(cookieSignature, signState(state))) {
-    return res.status(400).send(page("Invalid Session", "<h1>Verification session expired</h1><p>Please return to the verification page and start again.</p><a class=\\"button\\" href=\\"/\\">TRY AGAIN</a>"));
+    return res.status(400).send(page("Invalid Session", `<h1>Verification session expired</h1><p>Please return to the verification page and start again.</p><a class="button" href="/">TRY AGAIN</a>`));
   }
 
   const created = pendingStates.get(state);
